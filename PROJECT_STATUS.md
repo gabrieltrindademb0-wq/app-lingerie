@@ -1,26 +1,21 @@
-# LingerieFlow — v0.1
+# LingerieFlow v0.2 — Gestão e rede comercial
 
 ## Entregue
-- Landing page e tela de login demonstrativo, três perfis pré-configurados.
-- Layout responsivo, tema claro/escuro, navegação móvel do revendedor.
-- Super Admin: empresas, status local, planos ilustrativos.
-- Fábrica: produtos/SKUs, revendedores, vendas, estoque interno/externo/em trânsito, distribuição, reposição, análise de demanda.
-- Revendedor: vendas individuais, estorno, estoque, solicitações de reposição, recebimentos.
-- Dados fictícios e persistência local; validações de saldo e escopo em funções JavaScript.
-- Sugestões de produção determinísticas, não previsão por IA; dados ausentes são sinalizados. Margem bruta usa custo cadastrado de referência, não custo real de aquisição.
+- Preserva produtos, estoque, vendas, estornos, distribuição, recebimentos, reposição e recomendações básicas da versão 0.1.
+- Super Admin: MRR contratado, ARR projetado, ticket médio, recebimentos, vencidos, usuários informados e vínculos, planos editáveis com preços/limites/benefícios, cadastro/edição de empresas, histórico de cobranças, lançamento manual parcial ou total de pagamentos com data e forma.
+- Fábrica: galeria de produtos, upload de imagens, perfil editável de revendedoras com contatos/endereço/observações, cadastro de distribuidores, vínculos, gestão comercial com gráficos de ranking e cidades e extrato de comissões.
+- Revendedora: comissão gerada e extrato por venda, mantendo estoque e vendas.
+- Distribuidor: quarto login demonstrativo, carteira vinculada, vendas e comissão, registro de entrega física separado do recebimento que movimenta estoque.
+- Migração local de v1 para v2: dados anteriores mantidos e comissões retroativas demonstrativas preenchidas com as hipóteses iniciais. Novas vendas guardam as taxas e o vínculo da venda; alterações posteriores não alteram seu extrato.
+- Fotos carregadas são reduzidas e armazenadas no navegador; não foram incluídas fotos reais nos cadastros de demonstração.
 
-## Testes realizados
-- `node --check app.js` e `node --check core.js`: aprovados.
-- `node tests/core.test.js`: aprovado (envio, recebimento único, venda, estorno, reposição, estoque insuficiente, quantidade inválida, escopo lógico).
-- Chromium/Playwright: interface dos três perfis, fluxo envio > recebimento > venda, desktop e largura mobile de 390 px; sem exceções JS nos fluxos testados. O ambiente bloqueou navegação file:// e localhost, portanto o teste visual carregou HTML diretamente com armazenamento em memória simulado. Persistência real no navegador do usuário não foi validada.
+## Testes
+- Node: `node tests/core.test.js` e `node tests/commercial.test.js` passaram, incluindo comissão, taxa histórica, estorno, entrega, pagamento parcial e quitação.
+- Chromium/Playwright: quatro perfis, edição de plano, pagamento parcial, upload de PNG de teste, edição de contato, distribuição, entrega, recebimento, venda, comissão, navegação mobile revendedora (390px). Sem exceções JS no fluxo final. HTML carregado diretamente com armazenamento simulado; a persistência real no computador do usuário não foi testada.
 
 ## Decisões e limitações
-Para permitir abertura sem instalações, esta entrega usa HTML/CSS/JS sem dependências, em vez de Next.js/Supabase. Não é uma implementação completa dos 40 capítulos da especificação. Login e separação de perfis são demonstrativos e contornáveis; não usar em produção. As contas são fixas. Não há autenticação externa, sincronização, faturamento, cadastro de contas por convite, relatórios exportáveis, consignação, controle fiscal, catálogo público, fotos, carrinho com múltiplos itens, PWA instalável, auditoria de segurança, nem integração ERP. A recomendação de produção é indicativa e não considera capacidade, produção em andamento, sazonalidade ou estoque externo redistribuível. A lógica local não protege contra concorrência de abas/dispositivos. Os pedidos aprovados geram envio; o recebimento é acompanhado na tela de distribuição. Valores de planos não são cobranças.
-
-## Próxima etapa recomendada
-1. Validar o fluxo com uma fábrica piloto usando somente dados fictícios.
-2. Migrar para aplicação hospedada com autenticação real e banco PostgreSQL/Supabase, memberships multiempresa e políticas RLS com testes de isolamento.
-3. Implementar movimentações transacionais e idempotência no servidor, convites, auditoria, backup, controle de acesso e regras de assinatura.
-4. Revisar cálculos de demanda com dados reais autorizados, cobertura, qualidade e sazonalidade; implementar testes de concorrência e segurança.
-5. Integrar pagamentos em sandbox e validar webhooks antes de publicar.
-6. Revisar LGPD, contratos, acessibilidade e segurança antes de receber dados reais.
+- A aplicação é HTML/CSS/JS local; não é um SaaS seguro para produção. Perfis e dados são demonstrativos, não são uma barreira de segurança. Não use dados reais.
+- Suposição a validar: comissão de 30% da revendedora e 10% do distribuidor calculadas diretamente sobre o preço da venda confirmada, sem deduzir impostos ou outros custos. Taxas editáveis. O restante é repasse bruto à fábrica, não lucro. Estornos retiram a comissão gerada. Ainda não há acerto, contas a pagar da rede, parcelamento, regras por contrato ou prova de pagamento.
+- Valores de planos são hipóteses comerciais. MRR é soma dos preços atuais das empresas ativas, não faturamento fiscal ou valor efetivamente recebido; ARR é projeção. Equipe interna é quantidade declarada. Não existem usuários reais por empresa, restrições por plano, pagamento automático, webhooks ou faturamento fiscal.
+- Sem autenticação real, banco remoto, sincronização, auditoria, proteção multiempresa real, controle de sessões, contas geradas para novos cadastros, armazenamento de fotos remoto, LGPD operacional ou revisão de segurança.
+- Próximo passo: validar contratos de comissão e fluxo da distribuição com a fábrica; implementar acertos de comissão e autenticação/banco/segurança antes de piloto com dados reais. Depois, integração de cobrança e publicação.

@@ -1,0 +1,39 @@
+LINGERIEFLOW — MVP DEMONSTRATIVO LOCAL v0.1
+=========================================
+
+COMO ABRIR NO WINDOWS
+1. Extraia todos os arquivos do ZIP (botão direito > Extrair tudo).
+2. Abra a pasta LingerieFlow e dê dois cliques em ABRIR-LINGERIEFLOW.html.
+3. No navegador Edge ou Chrome, clique em Explorar demonstração.
+4. Escolha um dos três perfis, ou use os e-mails abaixo e senha demo1234.
+   Super Admin: admin@demo.com
+   Fábrica: fabrica@demo.com
+   Revendedor: revendedor@demo.com
+
+Não é necessário instalar programas, configurar banco ou ter internet.
+Se o navegador bloquear o armazenamento de arquivos locais, use um servidor
+HTTP local: na pasta do projeto, com Python instalado, execute
+python -m http.server 8000 e acesse http://localhost:8000.
+
+TESTE RECOMENDADO
+Entre na fábrica, abra Distribuição e envie 5 unidades de um produto para
+Mariana Alves. Saia e entre como revendedor. Confirme o recebimento, registre
+uma venda e confira o estoque. Saia, volte à fábrica e confira o dashboard.
+Use o mesmo navegador e o mesmo arquivo/endereço durante todo o teste.
+
+ARQUIVOS
+ABRIR-LINGERIEFLOW.html — versão autônoma para abrir diretamente.
+index.html, style.css, core.js, app.js — código-fonte separado para evolução.
+tests/core.test.js — teste da lógica, execute com Node.js: node tests/core.test.js
+PROJECT_STATUS.md — status, limitações e próximas etapas.
+previews/ — capturas da interface durante os testes.
+
+ATENÇÃO
+Este é um protótipo operacional local, não um SaaS publicado. O login é
+simulado; os dados de exemplo e alterações permanecem no localStorage do
+mesmo navegador, quando permitido. Não existe sincronização entre dispositivos,
+segurança real de autenticação, isolamento de servidor ou pagamento integrado.
+Não insira informações reais ou sensíveis. Use uma única aba para evitar
+conflitos de gravação. Os novos cadastros de empresas e revendedores ainda
+não geram credenciais de acesso. O status de suspensão é demonstrativo.
+Para apagar dados locais, use Restaurar dados de exemplo no Super Admin.
